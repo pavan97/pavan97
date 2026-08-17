@@ -54,15 +54,6 @@ because scores improved, but because the old method piled dozens of candidates a
 perfect 100 and tripped the ambiguity check. That's only findable by measuring
 against real data.
 
-### Things I learned the hard way
-
-- **An ERP that accepts your data and reports success may have silently discarded
-  half of it.** Two mis-named fields meant tax rates were dropped without a single
-  error. Now everything written is read back and verified.
-- **A failed write must not commit the work it was reporting on.** An error handler
-  that saved a half-built record left records that couldn't be re-run.
-- **Documents with zero line items pass every check that exists** — because every
-  check passes vacuously on an empty list. Caught at the point of extraction now.
 
 **Stack:** Python · Streamlit · PostgreSQL · SQLAlchemy · Alembic · Pydantic ·
 RapidFuzz · PyMuPDF · XML/HTTP ERP integration · 219 tests
